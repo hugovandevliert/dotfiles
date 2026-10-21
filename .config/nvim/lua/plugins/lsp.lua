@@ -68,7 +68,12 @@ return {
       -- See :help vim.diagnostic.Opts
       vim.diagnostic.config({
         float = { border = 'rounded', source = 'if_many' },
-        jump = { float = true },
+        -- Open the diagnostic float after jumping with ]d and [d
+        jump = {
+          on_jump = function(_, bufnr)
+            vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false })
+          end,
+        },
         severity_sort = true,
         underline = false,
         update_in_insert = false,

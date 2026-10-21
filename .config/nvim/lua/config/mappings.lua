@@ -42,13 +42,7 @@ vim.keymap.set('n', '<leader>p', function()
   vim.cmd('echo "Copied file path to clipboard."')
 end, { desc = 'Copy relative file [p]ath to clipboard', silent = true })
 
--- Jump to the next or previous diagnostic
-vim.keymap.set('n', ']d', function()
-  vim.diagnostic.jump({ count = 1, float = true })
-end, { desc = 'Jump to the next diagnostic' })
-vim.keymap.set('n', '[d', function()
-  vim.diagnostic.jump({ count = -1, float = true })
-end, { desc = 'Jump to the previous diagnostic' })
+-- Remove the default mappings to jump to the first and last diagnostic
 vim.keymap.del('n', ']D')
 vim.keymap.del('n', '[D')
 

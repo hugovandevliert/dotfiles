@@ -40,6 +40,27 @@ return {
       -- ruby's indent rules, and vim-rails' gf in eruby.
       local syntax_on = { ruby = true, eruby = true }
 
+      local function attach(buf, filetype, language)
+        if not vim.api.nvim_buf_is_valid(buf) then
+          return
+        end
+
+        -- language.add returns false when the parser isn't installed; bail
+        -- before start() so legacy :syntax stays on instead of a blank buffer.
+        if not vim.treesitter.language.add(language) then
+          return
+        end
+
+        vim.treesitter.start(buf, language)
+
+        if not no_ts_indent[filetype] and vim.treesitter.query.get(language, 'indents') then
+          vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
+        if syntax_on[filetype] then
+          vim.bo[buf].syntax = 'on'
+        end
+      end
+
       vim.api.nvim_create_autocmd('FileType', {
         callback = function(args)
           local buf, filetype = args.buf, args.match
@@ -47,21 +68,12 @@ return {
             return
           end
 
-          -- language.add returns false when the parser isn't installed; bail
-          -- before start() so legacy :syntax stays on instead of a blank buffer.
           local language = vim.treesitter.language.get_lang(filetype)
-          if not language or not vim.treesitter.language.add(language) then
+          if not language then
             return
           end
 
-          vim.treesitter.start(buf, language)
-
-          if not no_ts_indent[filetype] and vim.treesitter.query.get(language, 'indents') then
-            vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-          end
-          if syntax_on[filetype] then
-            vim.bo[buf].syntax = 'on'
-          end
+          attach(buf, filetype, language)
         end,
       })
     end,

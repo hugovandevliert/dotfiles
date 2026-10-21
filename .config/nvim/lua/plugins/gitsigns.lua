@@ -3,7 +3,16 @@
 
 return {
   'lewis6991/gitsigns.nvim',
+  init = function()
+    -- Populate the quickfix list with every hunk in the repo, to navigate across
+    -- files with ]q and [q. Mapped globally so it also works in buffers gitsigns
+    -- is not attached to, like the empty buffer on start.
+    vim.keymap.set('n', '<leader>gq', function()
+      require('gitsigns').setqflist('all')
+    end, { desc = '[G]it hunks to [q]uickfix list' })
+  end,
   opts = {
+    attach_to_untracked = true,
     signs = {
       add = { text = '|' },
       change = { text = '|' },

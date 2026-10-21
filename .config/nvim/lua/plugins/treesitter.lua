@@ -61,6 +61,8 @@ return {
         end
       end
 
+      local available_parsers = require('nvim-treesitter').get_available()
+
       vim.api.nvim_create_autocmd('FileType', {
         callback = function(args)
           local buf, filetype = args.buf, args.match
@@ -70,6 +72,14 @@ return {
 
           local language = vim.treesitter.language.get_lang(filetype)
           if not language then
+            return
+          end
+
+          -- Install missing parsers on first use, and attach once that's done.
+          if not vim.treesitter.language.add(language) and vim.tbl_contains(available_parsers, language) then
+            require('nvim-treesitter').install(language):await(function()
+              attach(buf, filetype, language)
+            end)
             return
           end
 

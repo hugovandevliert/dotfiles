@@ -63,7 +63,7 @@ return {
       map('n', '<leader>gB', gitsigns.blame, { desc = '[G]it [b]lame buffer' })
       map('n', '<leader>gd', gitsigns.diffthis, { desc = '[G]it [d]iff against index' })
       map('n', '<leader>gD', function()
-        gitsigns.diffthis('@')
+        gitsigns.diffthis('~')
       end, { desc = '[G]it [d]iff against last commit' })
       -- Text object
       map({ 'o', 'x' }, 'ih', gitsigns.select_hunk)

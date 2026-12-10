@@ -9,7 +9,6 @@ return {
     config = function()
       require('nvim-treesitter').install({
         'bash',
-        'diff',
         'embedded_template',
         'git_config',
         'git_rebase',
@@ -54,7 +53,7 @@ return {
         vim.treesitter.start(buf, language)
 
         if not no_ts_indent[filetype] and vim.treesitter.query.get(language, 'indents') then
-          vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          vim.bo[buf].indentexpr = require('nvim-treesitter').indentexpr
         end
         if syntax_on[filetype] then
           vim.bo[buf].syntax = 'on'

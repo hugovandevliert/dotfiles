@@ -86,6 +86,6 @@ vim.o.virtualedit = 'block'
 
 -- Configure folding with Treesitter
 vim.o.foldmethod = 'expr'
-vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+vim.o.foldexpr = vim.treesitter.foldexpr
 vim.o.foldtext = ''
 vim.o.foldlevel = 99
